@@ -1,0 +1,91 @@
+{
+  "_source": "PMM Ideal Customer Profile, v.261001 (internal draft). Segments, workloads, triggers and pain points restated without account names.",
+  "P01": {
+    "segments": "AI Natives (post-training and inference); Digital Natives and ISVs (inference as a product feature)",
+    "cluster": "Executives and C-level (founders, CTOs)",
+    "workload": "Post-training and inference: fine-tuning, RFT, model optimization, production serving, agents and copilots, RAG, high-volume inference",
+    "triggers": "First production deployment; rapid user or traffic growth; commercial model costs become unsustainable; latency or reliability becomes a product issue; need to customize model behavior; expansion to new regions",
+    "pains": "Inference costs can grow faster than revenue; latency and reliability directly affect customer experience; GPU or capacity constraints slow growth; growing need for customization, control and predictable economics",
+    "tests": "Low-latency, low-cost inference with open-weight model support; a predictable cost structure; white-glove onboarding and fast support; SLA-backed reliability"
+  },
+  "P02": {
+    "segments": "AI Natives (training)",
+    "cluster": "ML Researchers and Model Builders; Executives (research-led founders)",
+    "workload": "Training: large-scale pre-training and multimodal pipelines (text, vision, video, audio)",
+    "triggers": "Ran out of credits; GPU scarcity; cost spikes; new funding; early customer success that requires quick scale; a new model type that needs larger clusters; infrastructure failures that delay production",
+    "pains": "GPU scarcity and inconsistent clusters slow training and iteration; training costs are unpredictable and too high for early budgets; orchestration, storage and networking complexity; poor vendor support and cluster downtime",
+    "tests": "Fast delivery of high-availability clusters with high-speed GPU-to-GPU interconnect; easy orchestration (Soperator, SkyPilot, Ray); scalable multi-tier storage for multimodal data; support quality; the startup program"
+  },
+  "P03": {
+    "segments": "Digital Natives and ISVs; Enterprises",
+    "cluster": "Platform and Infrastructure Engineers (Head of Platform or Infrastructure, cloud and platform architects)",
+    "workload": "Operating clusters and networking; IAM, observability and governance; IaaS, Kubernetes, storage and networking for inference and selective training",
+    "triggers": "An AI feature moves from pilot to default product experience; multi-region expansion; need for model portability or less provider dependency; existing environment cannot support the workload",
+    "pains": "Hard to scale inference across multi-tenant workloads; global infrastructure is hard to keep consistent; integrating AI into existing architectures without disproportionate operational overhead; predictable performance across multicloud",
+    "tests": "Full-stack control across GPU, cloud and managed inference; global infrastructure for multi-region deployment; enterprise controls (IAM, audit, observability); hands-on engineering support"
+  },
+  "P04": {
+    "segments": "AI Natives (training); Digital Natives and ISVs (training)",
+    "cluster": "ML Researchers and Model Builders; Platform and Infrastructure Engineers (GPU and HPC engineers)",
+    "workload": "Distributed training and cluster operations: interconnect, storage throughput, scheduling",
+    "triggers": "A new model type needs larger clusters; inconsistent clusters or failures slow iteration; distributed training becomes important as the team scales",
+    "pains": "GPU scarcity and inconsistent clusters; infrastructure complexity (orchestration, storage, networking); cluster downtime and inefficiency holding back model progress",
+    "tests": "High-performance clusters and interconnect where distributed training matters; health checks and auto-healing; multi-stage hardware tests; consistent performance across clusters"
+  },
+  "P05": {
+    "segments": "AI Natives (post-training and inference); Digital Natives and ISVs (inference)",
+    "cluster": "AI Application Builders and Platform Engineers (LLM Ops, MLOps)",
+    "workload": "Production serving and optimization: latency, throughput, autoscaling, multi-tenant inference",
+    "triggers": "Rapid user or traffic growth; latency or reliability becomes a customer issue; inference costs begin hurting margins; an AI feature becomes the default product experience",
+    "pains": "Hard to scale inference across multi-tenant workloads; rising GPU and model costs pressure margins; latency directly affects product experience; reliability and SLAs become critical",
+    "tests": "Optimized inference across cost, speed, throughput and quality; dedicated, scalable capacity; autoscaling; SLA-backed reliability"
+  },
+  "P06": {
+    "segments": "AI Natives; Digital Natives and ISVs; Enterprises (applied AI teams)",
+    "cluster": "AI Application Builders (AI engineer, AI PM, applied ML)",
+    "workload": "Building and shipping AI features: inference on AI Cloud or Token Factory, light MLOps, agents, RAG",
+    "triggers": "Launching a new AI-enabled product; commercial model costs become unsustainable; need to customize or differentiate model behavior",
+    "pains": "Increasing complexity of operating and optimizing AI workloads; growing need for model customization and control; inference costs that grow faster than usage value",
+    "tests": "Easy-to-use inference with open-weight model support and Day-0 access to select models; serverless to dedicated path; integrated fine-tuning and post-training"
+  },
+  "P07": {
+    "segments": "Digital Natives and ISVs; Enterprises; AI Natives at scale",
+    "cluster": "Executives and C-level (CFOs)",
+    "workload": "Commitments, reservations and usage-based spend across training and inference",
+    "triggers": "Inference costs begin impacting margins; commercial model costs become unsustainable; a capacity commitment or reservation needs approval",
+    "pains": "Training costs unpredictable; inference costs can undermine the business case as usage grows; need for predictable economics",
+    "tests": "A predictable cost structure; cost and capacity management; FOCUS-compliant billing data; provider stability"
+  },
+  "P08": {
+    "segments": "Enterprises; Digital Natives and ISVs",
+    "cluster": "Not named as its own persona in the ICP deck. Enterprise profiles list strict security, governance and data-privacy requirements as a core pain.",
+    "workload": "Security review of training and inference on sensitive or proprietary data",
+    "triggers": "AI moves into production on proprietary data; an enterprise customer asks for certifications, data residency or retention terms",
+    "pains": "Security, governance and data-control requirements constrain infrastructure choices; mature IT, security and compliance environments",
+    "tests": "End-to-end security and governance; certification portfolio (SOC 2, ISO, GDPR, HIPAA); IAM, audit logs, KMS with customer-managed keys; data residency"
+  },
+  "P09": {
+    "segments": "Enterprises",
+    "cluster": "Not named as its own persona in the ICP deck. Enterprise profiles list procurement and vendor onboarding as a pain that slows access to capacity.",
+    "workload": "Vendor onboarding, contracting and capacity commitments",
+    "triggers": "An executive-sponsored AI initiative needs capacity faster than internal compute can provide; a new vendor must pass onboarding",
+    "pains": "Procurement and vendor onboarding slow deployment and access to required capacity",
+    "tests": "Enterprise-level support and SLAs; certifications that shorten security review; clear commercial terms"
+  },
+  "P10": {
+    "segments": "Enterprises; Digital Natives and ISVs",
+    "cluster": "Executives and C-level (Chief AI Officer, VP or Head of AI, CIO, CDO, line-of-business leaders)",
+    "workload": "Moving AI from pilots to reliable production across business processes and customer experiences; selective training where AI creates strategic advantage",
+    "triggers": "AI initiative identified as strategically differentiating; existing models insufficient for domain requirements; proprietary data becomes a competitive advantage; first production deployment",
+    "pains": "Difficulty moving from pilots to reliable, scalable production; lack of specialized AI infrastructure expertise; legacy infrastructure and fragmented data slow adoption",
+    "tests": "Hands-on support across architecture, deployment and operations; deep AI and ML expertise; NVIDIA enterprise stack support"
+  },
+  "P11": {
+    "segments": "Strategics and large AI Natives; Enterprises with internal compute",
+    "cluster": "Executives (VP of Infrastructure, Head of Platform or Infrastructure)",
+    "workload": "Capacity planning across training and inference: clusters, utilization, multi-region capacity",
+    "triggers": "Internal compute capacity cannot support training needs; GPU or capacity constraints; rapid growth that requires quick scale",
+    "pains": "GPU availability and infrastructure constraints slow AI initiatives; global infrastructure is hard to keep consistent; reliability as AI becomes production-critical",
+    "tests": "Capacity you can plan around; capacity and quota management; consistent performance across clusters; owned and operated infrastructure"
+  }
+}
