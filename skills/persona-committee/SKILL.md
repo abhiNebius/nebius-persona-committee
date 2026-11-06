@@ -42,6 +42,8 @@ python3 scripts/committee.py pulse --asset <file | URL | ->
 ```
 - Options: `--motion token_factory_sprint|capacity_deal|enterprise_relay|brand`, `--seat P01,P05,P07` (override the committee), `--engine codex`, `--pulse-from <run>` (reuse an earlier pulse for a fair before-and-after test).
 - For pasted copy, save it to a scratch file first, or pipe it with `--asset -`.
+- For a PDF, Word or slide file, read it with your own file tools, save the text to a scratch `.md` file, and pass that file. The script reads text, HTML and URLs only.
+- If `doctor` or a run reports missing personas, the install is out of date: reinstall from the repository (the personas ship in `data/personas/`). Never invent personas.
 - It prints the run name and the path of `pulse.md`.
 
 ### 2. Checkpoint: show the brief and wait
