@@ -2,6 +2,14 @@
 
 Persona Committee: a synthetic buying committee that reviews Nebius messaging before it ships. This repository starts a clean history at v2.0.0; v1 history is kept privately by the maintainer.
 
+## 2.0.1 (2026-11-06): review fixes
+
+From the platform-team review checklist run on 2.0.0:
+- **Persona prompts whole again.** Wrapped lines inside prompt blocks are joined before scrubbing, so no prompt is cut mid-sentence (Inference Engineer Ingrid and AI Engineer Alan were truncated).
+- **Fragments repaired.** Sentences the scrub left incomplete are fixed, and public quotes that had lost their attribution (Cursor's pricing post) have it back. The repairs live in `build_personas.py`, so a rebuild reproduces them.
+- **Docs say exactly what ships.** The README, `framework.py` and the Confluence page generator now state that the personas carry no internal deal evidence, and that the writer rules and playbooks summarize internal messaging guidance (internal use only). The install command and clone URL are fixed.
+- Writer house rules renumbered; the competitor library name scrub fixed.
+
 ## 2.0.0 (2026-11-06): ready for the team
 
 Prepared for the PMM rollout at the November 17 all hands, then company-wide use for strategic asset creation. Built to pass the platform team's skill review checklist (confidentiality, security, instructions, functionality, usefulness, publication readiness).
