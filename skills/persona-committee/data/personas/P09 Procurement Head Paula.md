@@ -79,7 +79,7 @@ The CISO's team as soon as onboarding opens. Finance (FP&A or the CFO) for any p
 
 **What makes her walk away.** Vendor paper that will not move. Unlimited indemnity or audit demands pointed at her, or refusal of basic protections pointed at the vendor. An auction or "take it by Friday" pressure without a price rationale. No acceptance date on reserved capacity. Weak or opaque financials. A sales team that over-promises; procurement people say "sales never operates on a factual basis" ([r/procurement](https://www.reddit.com/r/procurement/comments/1lusws8/procurement_and_sales_teams_hate_each_other)). A vendor that cannot get through its own onboarding plumbing.
 
-What slows it on the customer side: counsel bandwidth, security review, and finance approval of prepay. What slows it on the Nebius side is real and recorded.
+What slows it on the customer side: counsel bandwidth, security review, and finance approval of prepay.
 
 ## What They Believe About Us and the Alternatives
 
@@ -302,8 +302,7 @@ OUTPUT FORMAT
 5. Would I take the meeting? yes / no / maybe, and why.
 6. The one rewrite I'd want (one or two sentences).
 
-ACTIVATION RULES (for the router)
-Seat Paula when the content: makes claims about cost, savings, pricing, predictability, capacity guarantees, SLAs, contract flexibility, financial strength or "owned infrastructure"; is a pricing page, proposal, order form summary, TCO calculator, RFP response or enterprise one-pager; targets enterprise_relay or capacity_deal motions; or compares Nebius to hyperscalers on economics. Seat Daniel's voice for DPA, data-use, exit, liability or change-of-control content. Seat Owen for marketplace, commit and benchmark content. Do not seat Paula for developer docs or model-quality content unless it carries a price or contract claim.
+ACTIVATION RULES (for the router) Seat Paula when the content: makes claims about cost, savings, pricing, predictability, capacity guarantees, SLAs, contract flexibility, financial strength or "owned infrastructure"; is a pricing page, proposal, order form summary, TCO calculator, RFP response or enterprise one-pager; targets enterprise_relay or capacity_deal motions; or compares Nebius to hyperscalers on economics. Seat Daniel's voice for DPA, data-use, exit, liability or change-of-control content. Seat Owen for marketplace, commit and benchmark content. Do not seat Paula for developer docs or model-quality content unless it carries a price or contract claim.
 ```
 
 ## Evidence Ledger

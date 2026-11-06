@@ -162,7 +162,7 @@ What he is proud of: a health-check suite, partly borrowed from [Imbue's open-so
 
 *On choosing providers*
 - "the quality of the GPU interconnect between the GPUs, your InfiniBand type of thing, was of critical importance to the success of training our models." ML leader at Iambic, [Sacra](https://sacra.com/research/lambda-customer-iambic-therapeutics-gpu-cloud-comparison/)
-- "Its evaluation across reliability, quick node swaps, & performance, and reflects what matters for our workloads."
+- "Its evaluation across reliability, quick node swaps, & performance, and reflects what matters for our workloads." Cursor, on ClusterMAX ([ClusterMAX quotes](https://www.clustermax.ai/quotes))
 - "We train on managed Slurm and run inference on managed Kubernetes." Jua, a frontier weather lab ([ClusterMAX quotes](https://www.clustermax.ai/quotes))
 - "helps GPU consumers cut through the GPU cloud marketing noise." An infrastructure provider on ClusterMAX ([ClusterMAX quotes](https://www.clustermax.ai/quotes))
 - "Just buy exactly what Nvidia recommends, you are already locked in anyway." [HN, Jul 2024](https://news.ycombinator.com/item?id=40951357)
@@ -295,7 +295,7 @@ Output format:
 
 - E1. "ClusterMAX 3.0: The Industry Standard GPU Cloud Rating System Returns," SemiAnalysis, Sep 2026. https://newsletter.semianalysis.com/p/clustermax-30-the-industry-standard . Supports: Nebius Platinum; burn-in method; NVL64+ SLA pattern; storage EEXIST issue; 8h40m GB300 autoremediation; stale CUDA at others; own-vs-colo operations; standard SLA terms; "a good cluster is generally boring."
 - E2. SemiAnalysis ClusterMAX Nebius review (2.0/2.1). https://www.clustermax.ai/cloudreview/nebius . Supports: Soperator out of the box; VM/KubeVirt architecture; open roadmap; cherry-picked MTBF critique; customer failure rates of 5+ per day at some providers.
-- E3. ClusterMAX quotes page. https://www.clustermax.ai/quotes .
+- E3. ClusterMAX quotes page. https://www.clustermax.ai/quotes . Supports: Cursor, Jua, community quotes on what evaluators care about.
 - E4. "From bare metal to a 70B model: infrastructure set-up and scripts," Imbue, Jun 2024 (updated Apr 2026). https://imbue.com/blog/70b-infrastructure . Supports: 12,000 connections; 10% boot failures; fabric misdesign; 3% per week; health checks.
 - E5. "State of the Art: Training >70B LLMs on 10,000 H100 clusters," Latent Space, Jun 2024. https://www.latent.space/p/llm-training-2024 . Supports: Albrecht and Frankle quotes.
 - E6. "The Llama 3 Herd of Models," Meta, Jul 2024. https://arxiv.org/abs/2407.21783 . Supports: 419 interruptions in 54 days; 78% hardware; single failure restarts job; three manual interventions.

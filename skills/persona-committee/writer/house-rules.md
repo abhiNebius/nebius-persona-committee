@@ -42,7 +42,7 @@ Every number carries **unit, baseline, date, and source**. In drafts, tag each w
 
 **Never:** "up to" without a baseline; unnamed-competitor charts; vendor-borrowed multipliers; numbers that differ from our other assets.
 
-## 6. Voice
+## 5. Voice
 
 **Do**
 - Open on the reader's workload or moment, not on Nebius.
@@ -62,7 +62,7 @@ Every number carries **unit, baseline, date, and source**. In drafts, tag each w
 - Before: "The era of AI experimentation is over -- production-grade execution is here."
 - After: "The era of AI experimentation is over. Production is here."
 
-## 8. Headline formulas
+## 6. Headline formulas
 
 | Formula | Use |
 |---|---|
@@ -72,7 +72,7 @@ Every number carries **unit, baseline, date, and source**. In drafts, tag each w
 | Reader's question | "What does your next training run need?" (validate before use) |
 | Avoid: qualifier game | Not "Still the only one." Use "Platinum-rated in SemiAnalysis ClusterMAX 3.0." |
 
-## 10. Competitor facts safe to use internally
+## 7. Competitor facts safe to use internally
 
 These inform framing. Do not attack competitors by name in external copy.
 - CoreWeave markets ClusterMAX as "Three-time Platinum. Still the only one." and never names the second Platinum provider.

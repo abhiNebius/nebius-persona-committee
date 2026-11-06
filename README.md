@@ -8,7 +8,7 @@ A synthetic buying committee for Nebius marketing. Hand it a piece of messaging 
 
 It ships as **one skill for Claude Code and Codex**, `persona-committee`, with the copywriter's rules built in (`writer/`): company-wide house rules grounded in the official framework, media and entertainment additions that load only for M&E assets, the non-negotiables and a lint script. One API key (Tavily). No custom GPTs, no servers, no Python packages to install.
 
-> **Internal.** The personas cite internal deal evidence. Reports are for Nebius use only.
+> **Internal use.** The personas are built from public quotes and research, scrubbed of internal deal evidence. The writer rules, playbooks and ICP alignment summarize internal Nebius messaging guidance, so the repository and its reports are for Nebius use only.
 
 ---
 
@@ -132,9 +132,9 @@ Every score is labeled **out of 7**, with a colour key. Persona names link to th
 ## Install
 
 ```sh
-git clone <private repo> nebius-persona-committee
+git clone https://github.com/abhiNebius/nebius-persona-committee.git
 cd nebius-persona-committee
-./install.sh            # links both skills into ~/.claude/skills and ~/.codex/skills
+./install.sh            # links the skill into ~/.claude/skills and ~/.codex/skills (zsh; macOS default shell)
 export TAVILY_API_KEY=tvly-...   # the only key
 ```
 
@@ -142,7 +142,7 @@ Then run `python3 skills/persona-committee/scripts/committee.py doctor`. It chec
 
 ### The messaging framework is read at run time
 
-The official *Messaging framework 2.0* (Nebius Marketing Library) is an internal document, so it is never stored in this repository. At the start of a run the agent reads it from SharePoint with the user's own Microsoft 365 access and passes the text to `committee.py framework set`; the copy stays in `~/.cache/persona-committee` and is reloaded after 24 hours. Without a Microsoft 365 connector, the agent asks the user to download the PDF. The report states which framework version it checked against, or that none was loaded.
+The official *Messaging framework 2.0* (Nebius Marketing Library) is an internal document, so the document itself is never stored in this repository (the writer rules and playbooks do summarize approved copy and claim rules from internal messaging sources). At the start of a run the agent reads it from SharePoint with the user's own Microsoft 365 access and passes the text to `committee.py framework set`; the copy stays in `~/.cache/persona-committee` and is reloaded after 24 hours. Without a Microsoft 365 connector, the agent asks the user to download the PDF. The report states which framework version it checked against, or that none was loaded.
 
 ### Publication hygiene
 

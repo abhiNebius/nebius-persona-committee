@@ -56,6 +56,35 @@ def scrub_line(line):
     return out if out.strip() and out.strip() not in ("-", "*") else None
 
 
+def unwrap_fences(lines):
+    """Inside ``` blocks, sentences wrap across physical lines. Join each paragraph (or list item) onto one line so
+    sentence-level scrubbing never leaves half a sentence behind."""
+    out, in_fence, buf = [], False, []
+
+    def flush():
+        if buf:
+            out.append(" ".join(s.strip() for s in buf))
+            buf.clear()
+
+    for line in lines:
+        if line.lstrip().startswith("```"):
+            flush()
+            in_fence = not in_fence
+            out.append(line)
+        elif not in_fence:
+            out.append(line)
+        elif not line.strip():
+            flush()
+            out.append(line)
+        elif re.match(r"^\s*(?:[-*]|\d+\.)\s", line) or line.isupper() or line.rstrip().endswith(":") and not buf:
+            flush()
+            buf.append(line)
+        else:
+            buf.append(line)
+    flush()
+    return out
+
+
 def scrub_blocks(lines):
     """Drop internal sub-blocks, keep only public (linked) Evidence Ledger entries."""
     out, skip, in_ledger = [], None, False
@@ -76,6 +105,22 @@ def scrub_blocks(lines):
     return out
 
 
+# Hand repairs for sentences the scrub left incomplete (file prefix, broken text, repaired text).
+# Kept here so a rebuild reproduces them.
+FIXES = [
+    ("P01", "The applied research lead joins for post-training.",
+     "**Who they pull in.** The head of infrastructure or platform lead joins early; the applied research lead joins for post-training."),
+    ("P01", "(Note for marketers: the bracketed items and the API-format claims are placeholders.\n",
+     "(Note for marketers: the bracketed items and the API-format claims are placeholders.)\n"),
+    ("P02", 'because the model is his. Rather than managed inference" Some creators', "because the model is his. Some creators"),
+    ("P02", ', and Photoroom\'s CTO said Nebius was "the only one who could provide multi-month training runs without a single '
+            'interruption" Mixed:', ". Mixed:"),
+    ("P09", " What slows it on the Nebius side is real and recorded.", ""),
+    ("P11", "Campbell will not let that happen on his side. He wants his reliability team on the first technical call.",
+     "Campbell wants his reliability team on the first technical call."),
+]
+
+
 def icp_section(a, source):
     return ("## ICP Alignment\n\n"
             f"*From {source}*\n\n"
@@ -94,7 +139,7 @@ def build(src):
     for f in sorted(Path(src).expanduser().glob("P[0-9][0-9] *.md")):
         pid = f.name[:3]
         lines, dropped = [], 0
-        raw = f.read_text(encoding="utf-8").splitlines()
+        raw = unwrap_fences(f.read_text(encoding="utf-8").splitlines())
         blocks = scrub_blocks(raw)
         dropped += len(raw) - len(blocks)
         for line in blocks:
@@ -109,6 +154,9 @@ def build(src):
             # place it before the Agent Instructions, so readers see it with the profile
             text = text.replace("\n## Agent Instructions", "\n" + sec + "\n## Agent Instructions", 1) \
                 if "\n## Agent Instructions" in text else text + "\n" + sec
+        for prefix, old, new in FIXES:
+            if f.name.startswith(prefix) and old in text:
+                text = text.replace(old, new)
         (OUT / f.name).write_text(text, encoding="utf-8")
         report.append(f"{f.name}: dropped {dropped} deal-sourced lines")
     print("\n".join(report))

@@ -90,7 +90,7 @@ The shortlist is decided by who can deliver, when, and how contiguous.
 - A price gap they cannot justify.
 - A provider that competes with them for the same customers without offering a partnership.
 
-Campbell will not let that happen on his side. He wants his reliability team on the first technical call.
+Campbell wants his reliability team on the first technical call.
 
 ## What They Believe About Us and the Alternatives
 

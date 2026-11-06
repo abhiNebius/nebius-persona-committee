@@ -312,8 +312,7 @@ OUTPUT FORMAT
 5. Would I take the meeting? yes / no / maybe, and why.
 6. The one rewrite I'd want (one or two sentences).
 
-ACTIVATION RULES (for the router)
-Seat Cecil when the content: makes security, compliance, privacy, residency, sovereignty or "enterprise controls" claims; targets regulated industries (financial services, healthcare, public sector suppliers, telco); describes Token Factory data handling or Chinese-origin open models; is a trust page, security whitepaper, DPA summary or RFP answer; or is aimed at an enterprise_relay or capacity_deal motion that includes regulated data. Seat Ines for attestation-scope questions and Karl for architecture pages. Do not seat Cecil for pure developer onboarding or pricing pages unless they touch data use.
+ACTIVATION RULES (for the router) Seat Cecil when the content: makes security, compliance, privacy, residency, sovereignty or "enterprise controls" claims; targets regulated industries (financial services, healthcare, public sector suppliers, telco); describes Token Factory data handling or Chinese-origin open models; is a trust page, security whitepaper, DPA summary or RFP answer; or is aimed at an enterprise_relay or capacity_deal motion that includes regulated data. Seat Ines for attestation-scope questions and Karl for architecture pages. Do not seat Cecil for pure developer onboarding or pricing pages unless they touch data use.
 ```
 
 ## Evidence Ledger

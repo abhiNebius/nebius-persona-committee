@@ -1,6 +1,6 @@
 """The official Nebius messaging framework, read from SharePoint at run time.
 
-The framework is an internal document, so it is never stored in this repository. Before each run the host
+The framework is an internal document, so the document itself is never stored in this repository. Before each run the host
 agent (Claude Code or Codex) reads it with the user's own Microsoft 365 access and hands the text to
 `committee.py framework set`. The copy lives only in the user's cache and is refreshed when it is older
 than `max_age_hours`. See SKILL.md, step 0.

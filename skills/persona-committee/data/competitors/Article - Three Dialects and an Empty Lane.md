@@ -1,6 +1,6 @@
 ---
 title: "Three Dialects and an Empty Lane: What 309 Competitor Assets Teach Us About Marketing AI Infrastructure"
-author: the maintainer Ratna
+author: the maintainer
 created: 2026-09-29
 audience: Nebius marketing team and M&E GTM partners
 classification: Internal
@@ -168,4 +168,4 @@ CoreWeave's banner will probably stay up. Let it. The buyers we serve (studios, 
 
 That is the standard. Let's hold each other to it.
 
-*Questions and suggestions: the maintainer Ratna.*
+*Questions and suggestions: the maintainer.*

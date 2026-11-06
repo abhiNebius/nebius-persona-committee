@@ -25,11 +25,11 @@ tags: [persona, synthetic-persona, nebius]
 
 Farah co-founded an AI agent company three years ago. Think coding assistant, support agent, search or "build me an app" product. It has 140 people, a Series B closed in the spring, and revenue that went vertical when agents started running for twenty minutes instead of two. Farah reports to the board and to a CEO co-founder who owns sales and fundraising. Farah owns everything technical: the product, the model strategy, the platform team of eight, and a small applied research group of four that post-trains open models.
 
-The budget line Farah watches is not headcount. It is inference. In the product's first year, nearly every token went to frontier APIs. Then usage climbed, agents got longer, and the bill grew faster than revenue. Farah's peers have lived this in public. Harvey's gross margin reportedly went [from about 50% to negative 50% in a few months](https://finance.biggo.com/news/c1c6aa78-6db5-469a-8822-6934f6cf8b72) when usage surged. Replit's CEO talks about "[the negative gross margin trap](https://techcrunch.com/2025/10/02/after-nine-years-of-grinding-replit-finally-found-its-market-can-it-keep-it/)."
+The budget line Farah watches is not headcount. It is inference. In the product's first year, nearly every token went to frontier APIs. Then usage climbed, agents got longer, and the bill grew faster than revenue. Farah's peers have lived this in public. Harvey's gross margin reportedly went [from about 50% to negative 50% in a few months](https://finance.biggo.com/news/c1c6aa78-6db5-469a-8822-6934f6cf8b72) when usage surged. Replit's CEO talks about "[the negative gross margin trap](https://techcrunch.com/2025/10/02/after-nine-years-of-grinding-replit-finally-found-its-market-can-it-keep-it/)." Cursor had to [apologize for a pricing change](https://cursor.com/blog/june-2025-pricing) because "the hardest requests cost an order of magnitude more than simple ones."
 
 Tuesday looks like this. A 9:00 standup where someone reports that a provider's endpoint for an open model started failing tool calls overnight. A 10:30 eval review: is the post-trained open model still within two points of the frontier model on the hard tasks? Lunch with an investor who asks, again, "what is your gross margin at scale?" An afternoon on a routing change that moves another 20% of traffic to the cheap tier. A 5:00 call with an inference vendor's account executive that Farah almost cancels.
 
-Farah now treats every single-provider dependency as a board-level risk.
+The scar: last year a frontier lab changed rate limits and pricing with a few weeks of notice, and a competitor lost API access to a major model overnight after an ownership change ([OpenAI suspended Cursor's access](https://finance.biggo.com/news/c1c6aa78-6db5-469a-8822-6934f6cf8b72) after the SpaceX acquisition). Farah now treats every single-provider dependency as a board-level risk.
 
 What Farah is proud of: a routing layer that sends each request to the cheapest model that passes the eval, and a gross margin that crossed back above 50%. Farah wants a vendor that makes that number better, not a vendor that wants to own the stack.
 
@@ -67,7 +67,7 @@ What Farah is proud of: a routing layer that sends each request to the cheapest 
 
 **What they do first.** Farah does not start with a vendor website. Farah starts with the router: OpenRouter's provider rankings, Artificial Analysis latency and price charts, peer founders in a group chat, and the engineers' own eval harness. Developers share provider order lists like "[relace, coreweave, novita, baseten, together](https://news.ycombinator.com/item?id=49792542)" the way people share restaurant tips. The shortlist is three or four providers that already serve the target model with good tool-calling.
 
-The applied research lead joins for post-training.
+**Who they pull in.** The head of infrastructure or platform lead joins early; the applied research lead joins for post-training.
 
 **The proof they need.**
 - Their own eval on their own traffic, run on the vendor's endpoint, with the exact model precision stated.
@@ -137,8 +137,8 @@ Nebius has pricing on its homepage, which SemiAnalysis called "[one of the only 
 - "What you cannot do is run 50% gross margins AND 40% S&M." Jason Lemkin, SaaStr, 2026, on inference-first companies ([source](https://www.saastr.com/inference-is-the-new-sales-marketing-spend/)).
 - "The question isn't 'What's your gross margin?' The question is 'What's your blended customer acquisition cost when you include inference spend that drives organic growth?'" SaaStr, 2026 ([source](https://www.saastr.com/inference-is-the-new-sales-marketing-spend/)).
 - "the negative gross margin trap" Amjad Masad, Replit CEO, TechCrunch, Oct 2025 ([source](https://techcrunch.com/2025/10/02/after-nine-years-of-grinding-replit-finally-found-its-market-can-it-keep-it/)).
-- "the hardest requests cost an order of magnitude more than simple ones. API-based pricing is the best way to reflect that."
-- "We missed the mark ... these changes hurt that trust."
+- "the hardest requests cost an order of magnitude more than simple ones. API-based pricing is the best way to reflect that." Cursor, pricing post, July 2025 ([source](https://cursor.com/blog/june-2025-pricing)).
+- "We missed the mark ... these changes hurt that trust." Cursor, same post, on repricing under cost pressure ([source](https://cursor.com/blog/june-2025-pricing)).
 - "compared to the cost of running GPUs for inference that you are selling, it almost is [free] ... But inference changed that, in a dramatic way." SaaS engineer, Hacker News, July 2026 ([source](https://news.ycombinator.com/item?id=48986409)).
 - "Treating LLMs as a monolithic tool instead of a tiered pipeline is what quietly destroys your margins." Builder, Hacker News, July 2026 ([source](https://news.ycombinator.com/item?id=49119073)).
 
@@ -222,7 +222,7 @@ Farah is fair. If a vendor is honest about a weakness (for example, "we are slow
 
 **What they need instead:** Make it concrete and compatibility-first. Name the last three day-zero launches with dates. Name the API formats supported. Talk about switching traffic, not starting from zero. Suggested rewrite: "New open models live on launch day, with tool calling tested before we announce them ([name the last three launches and dates]). OpenAI- and Anthropic-compatible APIs, so moving traffic is a base-URL change."
 
-(Note for marketers: the bracketed items and the API-format claims are placeholders.
+(Note for marketers: the bracketed items and the API-format claims are placeholders.)
 
 ## The People Behind the Persona
 
@@ -279,8 +279,8 @@ Output format:
 
 1. **Inference Is the New Sales and Marketing Spend.** SaaStr (Jason Lemkin), 2026. [link](https://www.saastr.com/inference-is-the-new-sales-marketing-spend/). Supports: 50 to 60% margins for inference-first companies; margin vs S&M tradeoff; two verbatims.
 2. **After nine years of grinding, Replit finally found its market.** TechCrunch, 2025-10-02. [link](https://techcrunch.com/2025/10/02/after-nine-years-of-grinding-replit-finally-found-its-market-can-it-keep-it/). Supports: "negative gross margin trap"; labs as existential competitors.
-3. Supports: hard requests cost 10x; repricing under cost pressure hurts trust.
-4. **AI Startups Rush to Build Their Own Models.** BigGo Finance, 2026. [link](https://finance.biggo.com/news/c1c6aa78-6db5-469a-8822-6934f6cf8b72).
+3. **Clarifying our pricing.** Cursor blog, July 2025. [link](https://cursor.com/blog/june-2025-pricing). Supports: hard requests cost 10x; repricing under cost pressure hurts trust.
+4. **AI Startups Rush to Build Their Own Models.** BigGo Finance, 2026. [link](https://finance.biggo.com/news/c1c6aa78-6db5-469a-8822-6934f6cf8b72). Supports: Harvey margin swing; Ramp, Basis Set, Redpoint, Salespeak quotes; OpenAI suspending Cursor access; hybrid model pattern; Uber budget overrun.
 5. **Why are teams moving from closed-source APIs to open-source models in 2026.** HackerNoon, 2026. [link](https://hackernoon.com/teams-are-moving-from-closed-source-apis-to-open-source-models-in-2026). Supports: "good enough" framing; utilization caveat.
 6. **Hacker News comment (throwaway29313), 2026-09-22.** [link](https://news.ycombinator.com/item?id=49801081). Supports: quantized providers break tool calls; Nebius named as a broken OpenRouter provider (adversarial, single anecdote).
 7. **Hacker News comment (lettergram), 2026-07-20.** [link](https://news.ycombinator.com/item?id=48980244). Supports: self-hosting at 1/20 of Anthropic cost; margin as competitive weapon.

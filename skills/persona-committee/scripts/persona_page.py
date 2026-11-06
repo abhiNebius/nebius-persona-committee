@@ -89,7 +89,7 @@ def build(cfg):
     files = {f.name[:3]: f.read_text(encoding="utf-8") for f in lib.glob("P[0-9][0-9] *.md")}
     h = ['<ac:structured-macro ac:name="info"><ac:rich-text-body><p><strong>Internal.</strong> Eleven synthetic buyer personas used by '
          'the Persona Committee to pressure-test Nebius messaging. Each is a composite built from 25 to 45 real, linked quotes by people '
-         'in that role (334 in total), public research and Nebius deal records. They are not real people and are not yet calibrated '
+         'in that role (334 in total) and public research. They are not real people and are not yet calibrated '
          'against real buyers. Nebius has no call recordings or customer interview corpus yet.</p></ac:rich-text-body></ac:structured-macro>',
          '<h2>Who is on the committee</h2>',
          '<p><strong>Users</strong> build and run the product and vote first on whether messaging resonates. '

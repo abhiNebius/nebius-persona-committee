@@ -50,7 +50,7 @@ def build(src):
             lines.append(new)
         # author-specific leftovers: local scratch paths, the maintainer's name
         lines = [re.sub(r"/private/tmp/\S+|/Users/[^/\s]+/\S+", "[local path]", ln) for ln in lines]
-        lines = [ln.replace("Abhishek's approval", "the maintainer's approval").replace("Abhishek", "the maintainer") for ln in lines]
+        lines = [ln.replace("Abhishek Ratna", "the maintainer").replace("Abhishek's approval", "the maintainer's approval").replace("Abhishek", "the maintainer") for ln in lines]
         dest = OUT / f.relative_to(src)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
