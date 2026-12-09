@@ -44,7 +44,7 @@ if [ ! -f "$CFG_DIR/config.json" ]; then
 fi
 
 echo "Checks:"
-[ -n "${TAVILY_API_KEY:-}" ] && echo "  ok: TAVILY_API_KEY is set" || echo "  missing: TAVILY_API_KEY (runs will skip the live market check)"
+[ -n "${TAVILY_API_KEY:-}" ] && echo "  ok: TAVILY_API_KEY is set" || echo "  missing: TAVILY_API_KEY (required; sign in at tavily.com with Microsoft SSO and your @nebius.com account, create a key, export it in ~/.zshrc)"
 command -v claude >/dev/null && echo "  ok: claude found" || echo "  note: claude not on PATH"
 { command -v codex >/dev/null || [ -x /Applications/ChatGPT.app/Contents/Resources/codex ]; } && echo "  ok: codex found" || echo "  note: codex not found"
 python3 -c "import sys; assert sys.version_info >= (3, 9)" && echo "  ok: python3 >= 3.9 (standard library only, nothing to pip install)"

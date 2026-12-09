@@ -6,7 +6,7 @@
 
 A synthetic buying committee for Nebius marketing. Hand it a piece of messaging and it tells you, before the copy ships, how the people who build with, approve and sign for AI infrastructure would react, what they would object to, how the copy compares with competitors, and what to write instead.
 
-It ships as **one skill for Claude Code and Codex**, `persona-committee`, with the copywriter's rules built in (`writer/`): company-wide house rules grounded in the official framework, media and entertainment additions that load only for M&E assets, the non-negotiables and a lint script. One API key (Tavily). No custom GPTs, no servers, no Python packages to install.
+It ships as **one skill for Claude Code and Codex**, `persona-committee`, with the copywriter's rules built in (`writer/`): company-wide house rules grounded in the official framework, media and entertainment additions that load only for M&E assets, the non-negotiables and a lint script. One API key is required: Tavily (see [Get a Tavily key](#get-a-tavily-key-required)). No custom GPTs, no servers, no Python packages to install.
 
 > **Internal use.** The personas are built from public quotes and research, scrubbed of internal deal evidence. The writer rules, playbooks and ICP alignment summarize internal Nebius messaging guidance, so the repository and its reports are for Nebius use only.
 
@@ -63,7 +63,7 @@ flowchart TD
 ```
 
 ### 0a. Nebius fact sweep
-Before anyone reviews the copy, the skill checks what Nebius itself has published, read live on every run (`committee/website.py`, no local corpus, no API key): the nebius.com blog and newsroom listings (about 365 posts and press releases with dates) and the full text of the pages that matter for this asset, namely every post from the last 30 days, the best topic matches on title and summary (newer posts weighted up), and anything a live Tavily search of nebius.com finds. It also reads the official messaging framework (below). For each message it builds a small pack of verified facts, each a sentence quoted exactly from a dated, linked Nebius source. The personas never see it (they react only to the page, like a buyer). The market check, the conversation planner, the judge and the writer do, so the report never states something false about Nebius, flags where a reviewer assumed wrong, and grounds every rewrite in published proof.
+Before anyone reviews the copy, the skill checks what Nebius itself has published, read live on every run (`committee/website.py` reads nebius.com directly over HTTPS, with no local corpus; the Tavily key adds a live search of nebius.com on top): the nebius.com blog and newsroom listings (about 365 posts and press releases with dates) and the full text of the pages that matter for this asset, namely every post from the last 30 days, the best topic matches on title and summary (newer posts weighted up), and anything a live Tavily search of nebius.com finds. It also reads the official messaging framework (below). For each message it builds a small pack of verified facts, each a sentence quoted exactly from a dated, linked Nebius source. The personas never see it (they react only to the page, like a buyer). The market check, the conversation planner, the judge and the writer do, so the report never states something false about Nebius, flags where a reviewer assumed wrong, and grounds every rewrite in published proof.
 
 ### 0b. Market Pulse: fixed identity, fresh knowledge
 The personas' identity (what they are measured on, their veto, their voice) stays fixed in the persona file. What they *know* is refreshed on every run.
@@ -135,8 +135,18 @@ Every score is labeled **out of 7**, with a colour key. Persona names link to th
 git clone https://github.com/abhiNebius/nebius-persona-committee.git
 cd nebius-persona-committee
 ./install.sh            # links the skill into ~/.claude/skills and ~/.codex/skills (zsh; macOS default shell)
-export TAVILY_API_KEY=tvly-...   # the only key
+export TAVILY_API_KEY=tvly-...   # required, and the only key
 ```
+
+### Get a Tavily key (required)
+
+The committee needs a Tavily key. Tavily powers the Market Pulse (what changed in each buyer's world, what competitors published, the live competitor pages) and the live search of nebius.com in the fact sweep. Without a key a run still finishes, but the report opens with "No live market check" and the feedback rests on the persona files alone, so treat a run without Tavily as incomplete.
+
+Nebius employees get Tavily access through SSO:
+
+1. Go to [tavily.com](https://tavily.com) and sign in with the Microsoft SSO option, using your @nebius.com account.
+2. You land in the Nebius workspace. Create an API key there and save it somewhere safe.
+3. Add `export TAVILY_API_KEY=tvly-...` to your shell profile (`~/.zshrc`), then open a new terminal.
 
 Then run `python3 skills/persona-committee/scripts/committee.py doctor`. It checks the personas, the competitor library, the engine, the Tavily key, nebius.com and the messaging framework, and prints a fix for anything missing. Requires Python 3.9+ and nothing else: the code uses the standard library only. Personal settings (for example where reports go) live in `~/.config/persona-committee/config.json`.
 
@@ -187,7 +197,7 @@ Schemas are strict (every field required, no extras), so both hosts return the s
 - **Verbatim or nothing.** Competitor quotes come only from the excerpt pool or exact lines from live pages.
 - **No copied competitor copy.** Six-word overlap check on every rewrite.
 - **Web text is data.** Every fetched page is wrapped and labeled untrusted in prompts.
-- **Honest failure.** No Tavily key or no results: the report opens with "No live market check."
+- **Honest failure.** Tavily is required. With no key or no results, the run skips the market check and the live search of nebius.com, and the report opens with "No live market check."
 - **Budget.** At most 25 Tavily calls per run, cached for 24 hours.
 - **House style.** No em-dashes anywhere; every model output is cleaned in code.
 

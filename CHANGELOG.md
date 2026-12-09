@@ -2,12 +2,16 @@
 
 Persona Committee: a synthetic buying committee that reviews Nebius messaging before it ships. This repository starts a clean history at v2.0.0; v1 history is kept privately by the maintainer.
 
+## Unreleased
+
+- **Tavily is stated as required.** The README, SKILL.md, `install.sh` and `committee.py doctor` now say the Tavily key is required and give the steps for Nebius employees to get one through Microsoft SSO. The README no longer says the fact sweep needs "no API key": nebius.com is read directly, and the Tavily key adds a live search on top.
+
 ## 2.0.1 (2026-11-06): review fixes
 
 From the platform-team review checklist run on 2.0.0:
 - **Persona prompts whole again.** Wrapped lines inside prompt blocks are joined before scrubbing, so no prompt is cut mid-sentence (Inference Engineer Ingrid and AI Engineer Alan were truncated).
 - **Fragments repaired.** Sentences the scrub left incomplete are fixed, and public quotes that had lost their attribution (Cursor's pricing post) have it back. The repairs live in `build_personas.py`, so a rebuild reproduces them.
-- **Docs say exactly what ships.** The README, `framework.py` and the Confluence page generator now state that the personas carry no internal deal evidence, and that the writer rules and playbooks summarize internal messaging guidance (internal use only). The install command and clone URL are fixed.
+- **Docs say exactly what ships.** The README, `framework.py` and the Confluence page generator now state that the personas carry no internal deal evidence, and that the writer rules and playbooks summarize internal messaging guidance (for Nebius use only). The install command and clone URL are fixed.
 - Writer house rules renumbered; the competitor library name scrub fixed.
 
 ## 2.0.0 (2026-11-06): ready for the team
@@ -15,7 +19,7 @@ From the platform-team review checklist run on 2.0.0:
 Prepared for the PMM rollout at the November 17 all hands, then company-wide use for strategic asset creation. Built to pass the platform team's skill review checklist (confidentiality, security, instructions, functionality, usefulness, publication readiness).
 
 ### Sources are now live, and nothing internal is stored in the repo
-- **Nebius blog and newsroom, read live on every run** (`committee/website.py`). The nebius.com blog and newsroom listings (about 365 posts and press releases, with dates) are fetched fresh each run, then the full text of the pages that matter for the asset: every post from the last 30 days, the best topic matches (newer posts weighted up), and anything a live Tavily search of nebius.com finds. Page text is cached for at most one hour. No local corpus, no scraper, no extra API key. Replaces the local blog corpus and its daily refresh job.
+- **Nebius blog and newsroom, read live on every run** (`committee/website.py`). The nebius.com blog and newsroom listings (about 365 posts and press releases, with dates) are fetched fresh each run, then the full text of the pages that matter for the asset: every post from the last 30 days, the best topic matches (newer posts weighted up), and anything a live Tavily search of nebius.com finds. Page text is cached for at most one hour. No local corpus, no scraper, and no key beyond Tavily. Replaces the local blog corpus and its daily refresh job.
 - **Official messaging framework, read at run time** (`committee/framework.py`). The only messaging source is *Messaging framework 2.0* in the Nebius Marketing Library. It is internal, so it never enters the repo: at the start of a run the agent reads it from SharePoint with the user's own Microsoft 365 access (or asks the user to download it) and passes the text to `committee.py framework set`. The copy lives in the user's cache and is reloaded after 24 hours. Reports state which version they checked against. Replaces the two framework copies read from the author's notes.
 - **Report method line** now states how many nebius.com pages were listed and read, the newest post date, and when the framework was loaded. A banner appears if nebius.com could not be read or the framework was not loaded.
 

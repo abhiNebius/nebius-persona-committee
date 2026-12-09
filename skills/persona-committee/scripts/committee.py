@@ -245,8 +245,8 @@ def cmd_doctor(args, cfg):
     except SystemExit as e:
         row(False, str(e), "Install Claude Code (or Codex and set engine to codex) and log in.")
     key = os.environ.get(cfg["tavily"].get("api_key_env", "TAVILY_API_KEY"), "").strip()
-    row(bool(key) or None, "Tavily key set" if key else "No TAVILY_API_KEY: runs work, without the live market check",
-        "" if key else "Sign in at tavily.com with Nebius SSO, create a key, and export TAVILY_API_KEY in your shell profile.")
+    row(bool(key) or None, "Tavily key set" if key else "No TAVILY_API_KEY (required): runs skip the live market check",
+        "" if key else "Go to tavily.com, sign in with Microsoft SSO using your @nebius.com account, create a key in the Nebius workspace, and export TAVILY_API_KEY in your shell profile.")
     site = Site(cfg)
     n = len(site.index())
     row(n > 0 or None, f"nebius.com reachable: {n} posts and press releases listed" if n else "Could not read nebius.com",

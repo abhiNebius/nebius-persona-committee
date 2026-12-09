@@ -10,7 +10,7 @@ A buying committee you can call on any piece of Nebius messaging. It never repla
 ## What you need
 
 - **Claude Code or Codex**, logged in. Every model call runs through the host's own login.
-- **Tavily key** in `TAVILY_API_KEY`. It is the only API key. Nebius staff sign in at tavily.com with Microsoft SSO and create one. Without it the run continues, and the report says "No live market check."
+- **Tavily key** in `TAVILY_API_KEY`. Required, and the only API key. It powers the market check and the live search of nebius.com. Nebius employees get one through SSO: go to tavily.com, sign in with the Microsoft SSO option using the @nebius.com account, create an API key in the Nebius workspace, save it, and export it as `TAVILY_API_KEY` in the shell profile. If the key is missing, tell the user it is required and give them these steps before starting. If they choose to go ahead anyway, the run continues without the market check and the report says "No live market check."
 - **Microsoft 365 access** to the Nebius Marketing Library, to read the messaging framework (step 0).
 - Everything else ships with the skill: the 11 personas (`data/personas`) and the competitor library (`data/competitors`). Nebius blog posts and press releases are read live from nebius.com on every run; nothing is stored locally.
 
