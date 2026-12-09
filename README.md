@@ -197,7 +197,7 @@ Schemas are strict (every field required, no extras), so both hosts return the s
 - **Verbatim or nothing.** Competitor quotes come only from the excerpt pool or exact lines from live pages.
 - **No copied competitor copy.** Six-word overlap check on every rewrite.
 - **Web text is data.** Every fetched page is wrapped and labeled untrusted in prompts.
-- **Honest failure.** Tavily is required. With no key or no results, the run skips the market check and the live search of nebius.com, and the report opens with "No live market check."
+- **Honest failure.** Tavily is required. With no key, the run skips the market check and the live search of nebius.com, and the report opens with "No live market check." With a key but no results, the report says the live market check returned nothing.
 - **Budget.** At most 25 Tavily calls per run, cached for 24 hours.
 - **House style.** No em-dashes anywhere; every model output is cleaned in code.
 
